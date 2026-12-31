@@ -34,7 +34,17 @@ if [[ -n "${work:-}" ]]; then
   cp docs/leafmd.png "$work/icon.png"
 else
   "${swift[@]}" Tools/Icon.swift -o "$out/draw-icon"
-  (cd "$out" && ./draw-icon && iconutil -c icns LeafMD.iconset -o "$contents/Resources/LeafMD.icns")
+  (
+    cd "$out"
+    ./draw-icon
+    for icon in LeafMD Markdown; do
+      iconutil -c icns "$icon.iconset" -o "$contents/Resources/$icon.icns"
+    done
+  )
+  # The Finder document type and its imported UTI must refer to the same packaged icon.
+  document_icon=$(plutil -extract CFBundleDocumentTypes.0.CFBundleTypeIconFile raw "$contents/Info.plist")
+  type_icon=$(plutil -extract UTImportedTypeDeclarations.0.UTTypeIconFile raw "$contents/Info.plist")
+  [[ "$document_icon" == "$type_icon" && -s "$contents/Resources/$document_icon" ]]
 fi
 
 "${swift[@]}" -import-objc-header Sources/Markdown.h Sources/*.swift "${options[@]}" \

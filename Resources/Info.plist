@@ -5,11 +5,11 @@
  <key>CFBundleName</key><string>LeafMD</string>
  <key>CFBundleDisplayName</key><string>LeafMD</string>
  <key>CFBundleExecutable</key><string>LeafMD</string>
- <key>CFBundleIdentifier</key><string>local.leafmd.reader</string>
+ <key>CFBundleIdentifier</key><string>io.github.yuan-guan.LeafMD</string>
  <key>CFBundleIconFile</key><string>LeafMD.icns</string>
  <key>CFBundlePackageType</key><string>APPL</string>
- <key>CFBundleVersion</key><string>1</string>
- <key>CFBundleShortVersionString</key><string>1.0</string>
+ <key>CFBundleVersion</key><string>10</string>
+ <key>CFBundleShortVersionString</key><string>1.0.1</string>
  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
  <key>LSMinimumSystemVersion</key><string>14.0</string>
  <key>LSUIElement</key><true/>
@@ -18,14 +18,16 @@
  <key>CFBundleDocumentTypes</key>
  <array><dict>
   <key>CFBundleTypeName</key><string>Markdown</string>
+  <key>CFBundleTypeIconFile</key><string>Markdown.icns</string>
   <key>CFBundleTypeRole</key><string>Viewer</string>
-  <key>LSHandlerRank</key><string>Alternate</string>
+  <key>LSHandlerRank</key><string>Default</string>
   <key>LSItemContentTypes</key><array><string>net.daringfireball.markdown</string></array>
  </dict></array>
  <key>UTImportedTypeDeclarations</key>
  <array><dict>
   <key>UTTypeIdentifier</key><string>net.daringfireball.markdown</string>
   <key>UTTypeConformsTo</key><array><string>public.plain-text</string></array>
+  <key>UTTypeIconFile</key><string>Markdown.icns</string>
   <key>UTTypeDescription</key><string>Markdown</string>
   <key>UTTypeTagSpecification</key>
   <dict>
